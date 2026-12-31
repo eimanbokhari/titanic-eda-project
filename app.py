@@ -11,12 +11,12 @@ DATA_PATH = BASE_DIR / "dataset.csv"
 
 st.title("Titanic Dataset - Exploratory Data Analysis (EDA)")
 st.markdown(
-    "Is interactive dashboard mein data overview, cleaning, missing values analysis, "
-    "aur survival patterns ki visualizations shamil hain."
+    "This interactive dashboard includes data overview, cleaning, missing values analysis, "
+    "and survival pattern visualizations."
 )
 
 if not DATA_PATH.exists():
-    st.error("dataset.csv file nahi mili! Check karein ke dataset.csv usi folder mein hai jahan app.py hai.")
+    st.error("dataset.csv file not found! Please make sure dataset.csv is in the same folder as app.py.")
     st.stop()
 
 
@@ -61,7 +61,7 @@ filtered_df = df_clean[
 ]
 
 if filtered_df.empty:
-    st.warning("Selected filters ke mutabiq koi record nahi mila. Sidebar se kam az kam ek option select karein.")
+    st.warning("No records match the selected filters. Please select at least one option from the sidebar.")
     st.stop()
 
 # --- KPI Summary ---
@@ -105,10 +105,10 @@ with tab2:
     st.markdown(
         """
         **Cleaning Steps Applied:**
-        1. `deck` column drop kiya gaya kyunki uss mein sab se zyada missing values thin.
-        2. `age` ki missing values median se fill ki gayin (outliers se bachne ke liye).
-        3. `embarked` aur `embark_town` ki missing values mode (most frequent value) se fill ki gayin.
-        4. Duplicate rows remove ki gayin.
+        1. The `deck` column was dropped because it contained the most missing values.
+        2. Missing values in `age` were filled with the median (to avoid distortion from outliers).
+        3. Missing values in `embarked` and `embark_town` were filled with the mode (most frequent value).
+        4. Duplicate rows were removed.
         """
     )
 
@@ -197,12 +197,12 @@ with tab3:
         st.pyplot(fig5)
         plt.close(fig5)
     else:
-        st.info("Heatmap ke liye kam az kam 2 numeric rows aur columns chahiye.")
+        st.info("At least 2 numeric rows and columns are required to generate the heatmap.")
 
 with tab4:
     st.subheader("Custom Distribution Explorer")
     num_cols = filtered_df.select_dtypes(include="number").columns.tolist()
-    chosen_col = st.selectbox("Kisi bhi numeric column ko analyze karein:", num_cols)
+    chosen_col = st.selectbox("Select a numeric column to analyze:", num_cols)
     col_data = filtered_df[chosen_col].dropna()
     fig6, ax6 = plt.subplots(figsize=(7, 3.5))
     sns.histplot(col_data, kde=(len(col_data) > 1 and col_data.nunique() > 1), color="#756bb1", ax=ax6)
@@ -218,14 +218,4 @@ with tab4:
     class_rates = filtered_df.groupby("class", observed=True)["survived"].mean() * 100
     for c_name, c_rate in class_rates.items():
         st.write(f"- **Survival Rate ({c_name} Class):** {c_rate:.1f}%")
-    st.write(f"- **Median Age:** {filtered_df['age'].median():.1f} years | **Median Fare:** ${filtered_df['fare'].median():.2f}")
-
-    st.subheader("Filtered Dataset")
-    st.dataframe(filtered_df.head(50))
-    csv_data = filtered_df.to_csv(index=False).encode("utf-8")
-    st.download_button(
-        label="Download Cleaned Filtered CSV",
-        data=csv_data,
-        file_name="titanic_cleaned_filtered.csv",
-        mime="text/csv",
-    )
+    st.write(f"- **Median Age:** {filtered_df['age'].median():.
