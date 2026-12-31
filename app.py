@@ -218,4 +218,4 @@ with tab4:
     class_rates = filtered_df.groupby("class", observed=True)["survived"].mean() * 100
     for c_name, c_rate in class_rates.items():
         st.write(f"- **Survival Rate ({c_name} Class):** {c_rate:.1f}%")
-    st.write(f"- **Median Age:** {filtered_df['age'].median():.
+        st.write(f"- **Median Age:** {filtered_df['age'].median():.1f} years | **Median Fare:** ${filtered_df['fare'].median():.2f}")
